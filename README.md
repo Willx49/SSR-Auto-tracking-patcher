@@ -56,15 +56,19 @@ Sans Visual Studio, utiliser la variante GNU : `RUSTUP_TOOLCHAIN=nightly-2024-07
 
 ## État
 
-Essayé dans **Dolphin** avec un tracker qui lit le jeu par le réseau. **Pas encore éprouvé sur une vraie Wii.**
-Le correctif touche le code du jeu : si quelque chose plante, ouvre un ticket avec la seed et la version.
+- **Dolphin** : OK (un tracker lit le jeu par le réseau).
+- **Vraie Wii avec USB Loader GX** : OK — le jeu démarre, l'IP s'affiche et le tracker lit la partie.
+- **Vraie Wii avec WiiFlow** : le jeu **plante** au démarrage (exception DSI dans le code des objets du jeu). Cause non identifiée
+  (probablement liée à la façon dont WiiFlow lance le jeu) ; utilise USB Loader GX en attendant.
+
+Le correctif touche le code du jeu : si quelque chose plante, ouvre un ticket avec la seed, la version et le chargeur utilisé.
 
 ## English summary
 
 Fork of the Skyward Sword randomizer ([ssrando](https://github.com/ssrando/ssrando), MIT) that patches a **read-only
 UDP memory server** (port 43673) into every seed, so a PC tracker can read a **real Wii** over the network, without
 Archipelago. No game data is included: on first run the program asks for your own clean NTSC-U 1.00 ISO and extracts it
-locally. Tested in Dolphin only; not yet on real hardware.
+locally. Tested in Dolphin and on a real Wii with USB Loader GX (works); WiiFlow currently crashes at boot.
 
 ## Crédits / Credits
 
