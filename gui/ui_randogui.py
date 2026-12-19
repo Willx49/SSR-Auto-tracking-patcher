@@ -161,6 +161,15 @@ class Ui_MainWindow(object):
 
         self.vlay_advanced.addWidget(self.option_dry_run)
 
+        self.net_test_label = QLabel(self.box_advanced)
+        self.net_test_label.setObjectName(u"net_test_label")
+        self.net_test_label.setText(u"Test r\u00e9seau (temporaire) :")
+        self.vlay_advanced.addWidget(self.net_test_label)
+
+        self.option_net_test_mode = QComboBox(self.box_advanced)
+        self.option_net_test_mode.setObjectName(u"option_net_test_mode")
+        self.vlay_advanced.addWidget(self.option_net_test_mode)
+
         self.vspace_advanced = QSpacerItem(20, 40, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Expanding)
 
         self.vlay_advanced.addItem(self.vspace_advanced)

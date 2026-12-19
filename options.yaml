@@ -10,6 +10,17 @@
   permalink: false
   help: "Only generate a spoiler log, doesn't attempt to patch any game files."
   ui: option_dry_run
+- name: Net Test Mode
+  command: net-test-mode
+  type: singlechoice
+  permalink: false
+  choices:
+    - Reseau complet
+    - Sans reseau (test A)
+    - Accroche seule (test D)
+  default: Reseau complet
+  help: "TEMPORAIRE (test WiiFlow). Reseau complet: serveur reseau normal. Sans reseau: randomizer seul, rien du reseau. Accroche seule: accroche et serveur presents mais jamais appeles."
+  ui: option_net_test_mode
 - name: Output Path
   command: output-folder
   type: dirpath

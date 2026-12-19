@@ -1567,11 +1567,12 @@ class GamePatcher:
         self.add_asm_patch("post_boko_base_platforms")
         # serveur reseau Wii (lecture memoire pour l'auto-tracker)
         # Pour tester : un fichier « sans-reseau.txt » à côté du programme désactive le serveur réseau
-        if (self.exe_root_path / "sans-reseau.txt").is_file():
-            print("sans-reseau.txt trouvé : serveur réseau NON ajouté à cette seed")
+        net_mode = self.placement_file.options["net-test-mode"]
+        if net_mode == "Sans reseau (test A)" or (self.exe_root_path / "sans-reseau.txt").is_file():
+            print("Test : serveur réseau NON ajouté à cette seed")
         else:
             self.add_asm_patch("wii_network")
-            if (self.exe_root_path / "accroche-seule.txt").is_file():
+            if net_mode == "Accroche seule (test D)" or (self.exe_root_path / "accroche-seule.txt").is_file():
                 # test : accroche et relais présents, mais l'appel au code réseau est remplacé par un nop
                 print("accroche-seule.txt trouvé : le serveur réseau est présent mais jamais appelé")
                 with (RANDO_ROOT_PATH / "asm" / "custom_symbols.txt").open("r") as sf:
