@@ -196,3 +196,9 @@ assets/default-link-data/*/metadata.json
 # ignore any custom setting source files
 custom_*.*
 !/asm/**/custom_*.*
+
+# programme construit : à joindre à une release, pas au depot
+/ssrando-reseau.exe
+/actual-extract/
+/modified-extract/
+*.iso
