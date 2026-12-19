@@ -1566,7 +1566,11 @@ class GamePatcher:
         self.add_asm_patch("custom_items")
         self.add_asm_patch("post_boko_base_platforms")
         # serveur reseau Wii (lecture memoire pour l'auto-tracker)
-        self.add_asm_patch("wii_network")
+        # Pour tester : un fichier « sans-reseau.txt » à côté du programme désactive le serveur réseau
+        if (self.exe_root_path / "sans-reseau.txt").is_file():
+            print("sans-reseau.txt trouvé : serveur réseau NON ajouté à cette seed")
+        else:
+            self.add_asm_patch("wii_network")
         if self.placement_file.options["shopsanity"]:
             self.add_asm_patch("shopsanity")
         self.add_asm_patch("gossip_stone_hints")
