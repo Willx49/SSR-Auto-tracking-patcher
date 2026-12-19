@@ -45,7 +45,7 @@ if os.path.isdir(".git"):
       version_suffix = "_" + head_file_contents[:7]
   VERSION += version_suffix
 else:
-  # construit dans WillxTracker (pas de .git ici)
+  # pas de .git ici (archive ou copie)
   VERSION += "_reseau"
 
 # save it so it can be included in the binary
