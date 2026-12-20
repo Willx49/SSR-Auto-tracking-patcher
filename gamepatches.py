@@ -1571,21 +1571,6 @@ class GamePatcher:
             print("sans-reseau.txt trouvé : serveur réseau NON ajouté à cette seed")
         else:
             self.add_asm_patch("wii_network")
-            if (self.exe_root_path / "accroche-seule.txt").is_file():
-                # test : accroche et relais présents, mais l'appel au code réseau est remplacé par un nop
-                print("accroche-seule.txt trouvé : le serveur réseau est présent mais jamais appelé")
-                with (RANDO_ROOT_PATH / "asm" / "custom_symbols.txt").open("r") as sf:
-                    tramp_address = yaml.safe_load(sf)["main.dol"]["net_hook_tramp"]
-                target = tramp_address + 0x2C
-                for addr, entry in self.all_asm_patches["main.dol"].items():
-                    data = entry["Data"]
-                    if addr <= target < addr + len(data):
-                        o = target - addr
-                        assert (data[o] & 0xFC) == 0x48 and (data[o + 3] & 3) == 1, "bl attendu"
-                        data[o:o + 4] = [0x60, 0, 0, 0]
-                        break
-                else:
-                    raise Exception("relais réseau introuvable")
         if self.placement_file.options["shopsanity"]:
             self.add_asm_patch("shopsanity")
         self.add_asm_patch("gossip_stone_hints")

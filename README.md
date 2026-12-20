@@ -17,18 +17,11 @@ Ce dépôt ne contient **aucune donnée du jeu**. Au premier lancement, le progr
 de *The Legend of Zelda: Skyward Sword* (NTSC-U 1.00, MD5 `e7c39bb46cf938a5a030a01a677ef7d1`), vérifie sa version
 et en extrait les données dans `actual-extract/` (comme le fait ssrando). Ne publie jamais ces dossiers ni d'iso.
 
-## Désactiver le serveur / tester (fichiers à créer à côté de `ssrando-reseau.exe`)
+## Désactiver le serveur (pour comparer / tester)
 
-Avant de générer, crée un fichier texte vide (le nom compte) :
-
-| Fichier | Effet sur la seed générée |
-|---|---|
-| *(aucun)* | serveur réseau **complet** (comportement normal) |
-| `sans-reseau.txt` | **rien** du réseau : le randomizer 2.3.0 seul |
-| `accroche-seule.txt` | l'accroche et le serveur sont dans le jeu, mais **jamais appelés** |
-
-Supprime le fichier pour revenir au normal. Utile pour savoir si un plantage vient du serveur, de l'accroche ou du randomizer /
-du chargeur (par exemple : comparer le même iso généré avec les trois réglages).
+Crée un fichier texte vide nommé **`sans-reseau.txt`** à côté de `ssrando-reseau.exe` avant de générer : la seed sera faite
+**sans** le serveur réseau (comme le randomizer d'origine). Supprime le fichier pour le remettre. Utile pour savoir si un
+plantage vient du serveur ou du randomizer / du chargeur.
 
 ## Protocole (UDP, port 43673)
 
